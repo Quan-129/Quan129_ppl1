@@ -972,3 +972,4 @@ def test_complex_program_2():
     parser = Parser(source)
     result = parser.parse()
     assert result == "success"
+

@@ -7,17 +7,19 @@ from lexererr import *
 @lexer::members {
 def emit(self):
     tk = self.type
-    if tk == self.UNCLOSE_STRING:       
-        result = super().emit();
-        raise UncloseString(result.text);
+    if tk == self.UNCLOSE_STRING:
+        result = super().emit()
+        # SỬA: Thêm [1:] để cắt bỏ dấu ngoặc kép đầu tiên
+        raise UncloseString(result.text[1:]) 
     elif tk == self.ILLEGAL_ESCAPE:
-        result = super().emit();
-        raise IllegalEscape(result.text);
+        result = super().emit()
+        # SỬA: Thêm [1:] để cắt bỏ dấu ngoặc kép đầu tiên
+        raise IllegalEscape(result.text[1:])
     elif tk == self.ERROR_CHAR:
-        result = super().emit();
-        raise ErrorToken(result.text); 
+        result = super().emit()
+        raise ErrorToken(result.text)
     else:
-        return super().emit();
+        return super().emit()
 }
 
 options{
@@ -151,10 +153,12 @@ primary: FLOAT_LIT
        | INT_LIT
        | STRING_LIT
        | ID
-       | ID L_PAREN argList? R_PAREN  // Function call
+       | ID L_PAREN argList? R_PAREN   // Function call
        | ID DOT ID                     // Struct member access
-       | ID L_BRACE initList? R_BRACE  // Struct initialization
+       | ID L_BRACE initList? R_BRACE  // Struct initialization (Có tên: Point{...})
        | L_PAREN expr R_PAREN          // Parenthesized
+       // SỬA: Thêm dòng này để hỗ trợ {30, 40}
+       | L_BRACE initList? R_BRACE     
        ;
 
 // Arguments for function call

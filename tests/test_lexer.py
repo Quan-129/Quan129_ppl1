@@ -642,3 +642,4 @@ def test_complex_struct_declaration():
     tokenizer = Tokenizer(source)
     result = tokenizer.get_tokens_as_string()
     assert "STRUCT" in result and "L_BRACE" in result and "SEMI" in result
+    

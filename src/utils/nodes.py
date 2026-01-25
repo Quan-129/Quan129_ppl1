@@ -5,7 +5,7 @@ the abstract syntax tree for TyC programs.
 """
 
 from abc import ABC, abstractmethod
-from typing import Any, List, Optional, TYPE_CHECKING
+from typing import Any, List, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .visitor import ASTVisitor
@@ -308,7 +308,7 @@ class ForStmt(Stmt):
 
     def __init__(
         self,
-        init: Optional["VarDecl"],
+        init: Optional[Union["VarDecl", "Expr"]],
         condition: Optional["Expr"],
         update: Optional["Expr"],
         body: Stmt,
